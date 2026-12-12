@@ -9,6 +9,9 @@ load_dotenv()
 
 API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
+if not API_KEY:
+    raise ValueError("OPENWEATHER_API_KEY is missing from .env file")
+
 def extract_weather():
 
     CITIES = {
